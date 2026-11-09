@@ -1,0 +1,4 @@
+# 配音环境（D 段克隆配音 / 局部改句）；有 NVIDIA 显卡时按 PyTorch 官网装 CUDA 版 torch 会快很多
+f5-tts>=1.1
+soundfile
+numpy

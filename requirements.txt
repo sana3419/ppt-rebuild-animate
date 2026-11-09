@@ -1,0 +1,9 @@
+# 主环境（A、B、C、D 段）
+python-pptx>=1.0
+lxml
+pillow
+numpy
+opencv-python-headless
+rapidocr-onnxruntime    # B 段设计稿文字定位
+faster-whisper          # D 段语音识别
+opencc-python-reimplemented

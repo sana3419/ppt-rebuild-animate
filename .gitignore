@@ -1,0 +1,8 @@
+# 创作项目与模型不进 git
+projects/
+work/
+models/
+__pycache__/
+*.pyc
+env.local.sh
+CLAUDE.local.md

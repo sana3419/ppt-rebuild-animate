@@ -1,0 +1,11 @@
+{
+  "name": "项目名称（中文可）",
+  "source_pptx": "input/原始.pptx",
+  "media": "input/讲解视频或音频.mp4",
+  "script": "input/讲稿.txt",
+  "order": ["s01", "s02", "s03"],
+  "page_number_override": {},
+  "chapters": [["s01"], ["s02"], ["s03"]],
+  "transitions": {"same_chapter": ["Whip", 0.45], "new_chapter": ["CrossZoom", 0.6]},
+  "asr_model": "small"
+}
