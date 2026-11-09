@@ -5,6 +5,7 @@ import sys, os, re, json
 from collections import Counter
 from pptx import Presentation
 from pptx.util import Pt
+from pptx.enum.shapes import PP_PLACEHOLDER
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import P, CFG
 
@@ -37,8 +38,12 @@ def main():
         paras.sort(key=lambda x: x[:3])
         page_no = next((p[4] for p in paras if p[4] in (f"{i:02d}", str(i))), "")
         paras = [p for p in paras if p[4] != page_no]
+        ph = [para.text.strip() for sh in s.shapes if sh.is_placeholder and sh.has_text_frame
+              and sh.placeholder_format.type in (PP_PLACEHOLDER.TITLE, PP_PLACEHOLDER.CENTER_TITLE) for para in sh.text_frame.paragraphs]
+        ph = [t for t in ph if t]
         cand = [p for p in paras if is_title(p[4])] or paras
-        title = max(cand, key=lambda x: x[3])[4] if cand else ""
+        # 版式里的标题占位符最可靠（占位符的字号继承自母版，读不到，按字号挑会挑错）；没有占位符再按字号挑
+        title = ph[0] if ph else (max(cand, key=lambda x: x[3])[4] if cand else "")
         content = [p[4] for p in paras if p[4] != title]
         notes = s.notes_slide.notes_text_frame.text.strip() if s.has_notes_slide else ""
         pages.append(dict(id=f"p{i:02d}", header="", page_no=page_no, rhythm="", title=title, move="", relation="",

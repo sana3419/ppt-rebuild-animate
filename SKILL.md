@@ -1,6 +1,6 @@
 ---
 name: ppt-rebuild-animate
-description: 做 / 美化答辩与比赛 PPT（规划 + 统一风格 + Codex 整页设计稿），把设计稿或乱的 AI 版 PPT 拆成可编辑 PPT，按讲稿分块做点击放映的动画版 PPT，再按录音或克隆配音生成「讲到哪块、哪块整体弹出」的视频。
+description: （适用于任何能读文件、跑命令的编程 Agent）做 / 美化答辩与比赛 PPT（规划 + 统一风格 + Codex 整页设计稿），把设计稿或乱的 AI 版 PPT 拆成可编辑 PPT，按讲稿分块做点击放映的动画版 PPT，再按录音或克隆配音生成「讲到哪块、哪块整体弹出」的视频。
 ---
 
 # PPT 设计 · 重排 · 讲稿驱动动画视频
@@ -11,7 +11,8 @@ description: 做 / 美化答辩与比赛 PPT（规划 + 统一风格 + Codex 整
 SKILL=<本 skill 根目录的绝对路径>
 $SKILL/scripts/run.sh <命令>          # 不带命令列出全部
 ```
-环境：本机的 Python、配音环境、Codex、PowerShell 路径写在 `$SKILL/env.local.sh`（见 README）；外部依赖 ffmpeg、Windows PowerPoint（WSL 调用）、Codex CLI。单个脚本用 `run.sh py 脚本名 参数` 运行。派子 Agent 时把 `SKILL` 的绝对路径写进指令。
+环境：本机的 Python、配音环境、Codex、PowerShell 路径写在 `$SKILL/env.local.sh`（见 README）；外部依赖 ffmpeg、Windows PowerPoint（WSL 调用）、Codex CLI。单个脚本用 `run.sh py 脚本名 参数` 运行。派子 Agent 时把 `SKILL` 的绝对路径写进指令；不支持子 Agent 的就按 `reference/agents/` 的同一份模板逐页自己做。
+字体：`run.sh fonts` 检查缺字体，交付前 `run.sh embed-fonts output/xxx.pptx` 另存嵌入字体的副本（见 `reference/fonts.md`）。
 
 四段可单独运行：只要好看的 PPT → A+B；已有乱的 AI 版 PPT 要拆 → B；要现场放映的动画版 → C；要跟录音的视频 → C 的分组 + D。
 
@@ -29,7 +30,7 @@ $SKILL/scripts/run.sh <命令>          # 不带命令列出全部
 | ★ 确认点 A1 | 用户确认规划单（页序、标题、每页要放的字） | — |
 | A2 风格卡 | 写 2–3 张真正不同的风格卡 `design/styles/<名>.json`（模板 `templates/style.example.json`）；`plan.deck.sample_pages` 选 1–2 张**内页**（不选封面）；`run.sh design samples` | `design/samples/`、`设计稿总览.html` |
 | ★ 确认点 A2 | 用户看样张选风格；把选中的风格写进 `deck.style`，选中的样张放进 `deck.style_refs` 作参考图 | — |
-| A3 出图 | 先出前 5 页 `run.sh design pages p01,…,p05`，审查通过后再出其余页 | `design/pages/pNN/result.png` |
+| A3 出图 | 先出封面，认可后加进 `deck.style_refs`（内页要延续封面画法，design_rules §3 第 11 条）；再出前 5 页 `run.sh design pages p02,…,p05`，审查通过后再出其余页 | `design/pages/pNN/result.png` |
 | A4 审查 + 核对 | 每页派 Agent（`reference/agents/design_review.md`）转写文字并审查 → `design/review/pNN.json`；`run.sh verify-text` 比对规划单；不合格的把 `redo_note` 写进 `design/redo.json` 再 `run.sh design pages` | `design/文字核对.md` |
 | ★ 确认点 A3 | 用户看 `设计稿总览.html` 认可；认可的页写进 `design/approved.json`（永不重出） | — |
 

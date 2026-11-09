@@ -33,7 +33,8 @@ def codex(wd, imgs, text):
     except subprocess.TimeoutExpired:
         out = "超时"
     open(os.path.join(wd, f"log_{time.strftime('%m%d_%H%M%S')}.txt"), "w").write(out)
-    if any(k in out.lower() for k in LIMIT_WORDS) and "error" in out.lower():
+    # 同一行里既有 error 又有额度字样才算额度用完（Codex 读到的文档里本身就可能有「额度」二字）
+    if any("error" in l and any(k in l for k in LIMIT_WORDS) for l in out.lower().splitlines()):
         STOP.set()
     return out
 

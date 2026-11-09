@@ -1,0 +1,29 @@
+{
+ "name": "示例：校园用电实时监测平台",
+ "source_pptx": "input/原稿.pptx",
+ "script": "input/讲稿.txt",
+ "order": [
+  "p01",
+  "p02",
+  "p03",
+  "p04",
+  "p05"
+ ],
+ "chapters": [
+  [
+   "p01"
+  ],
+  [
+   "p02",
+   "p03"
+  ],
+  [
+   "p04"
+  ],
+  [
+   "p05"
+  ]
+ ],
+ "asr_model": "small",
+ "media": "input/配音.wav"
+}

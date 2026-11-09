@@ -2,6 +2,7 @@
 读出的文字来源（按优先级）：design/pages/pNN/ocr.json（OCR，列表或 {"lines":[...]}）→ design/review/pNN.json 的 transcript（审查 Agent 转写）。
 用法：verify_text.py [p03,p13]"""
 import sys, os, re, json, unicodedata, difflib
+from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import P
 import design_lib as D
@@ -17,7 +18,8 @@ def read_lines(pid):
         if os.path.exists(f):
             d = json.load(open(f, encoding="utf8"))
             lines = d if isinstance(d, list) else d.get(key, [])
-            return [l if isinstance(l, str) else l.get("text", "") for l in lines], os.path.basename(f)
+            keep = [l for l in lines if isinstance(l, str) or l.get("conf", 1) >= 0.75]   # 低置信度多是把窗格、纹理读成了字
+            return [l if isinstance(l, str) else l.get("text", "") for l in keep], os.path.basename(f)
     return None, None
 
 def best_match(need, hay):
@@ -35,10 +37,16 @@ def check(pid, pg, deck):
     hay = norm("".join(lines))
     need = [pg["title"]] + list(pg.get("content", []))
     missing = []
+    # 识别把并排的几栏读成交错的行，按顺序比对会误报；先整句找，找不到再按「字都在不在」比：缺字、错字照样查得出，行序不管
+    pool = Counter(hay)
     for t in need:
-        if norm(t) not in hay:
-            r, seg = best_match(norm(t), hay)
-            missing.append((t, r, seg))
+        n = norm(t)
+        if n in hay: pool.subtract(n); continue
+        lack = [c for c, k in (Counter(n) - pool).items() for _ in range(k)]
+        if lack:
+            r, seg = best_match(n, hay)
+            missing.append((t + f"（缺「{''.join(lack)}」）", r, seg))
+        pool.subtract(n)
     planned = norm("".join(need + [pg.get("header", ""), pg.get("page_no", "")] + deck.get("footer", [])))
     extra = [c for c in hay if c not in planned and not unicodedata.category(c).startswith("P")]
     bans = [b for b in deck.get("bans", []) if norm(b) and norm(b) in hay]

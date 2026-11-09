@@ -1,5 +1,7 @@
 #!/bin/bash
 # 统一入口：在项目目录下运行  $SKILL/scripts/run.sh <命令> [参数]
+#   fonts [关键词]  检查项目用到的字体是否已装、能否嵌入；带关键词则搜索已装字体
+#   embed-fonts 文件.pptx  PowerPoint 另存一份嵌入字体的副本（换电脑放映不丢字体）
 #   py 脚本名 [参数]  用本机配置的主环境运行 scripts/ 下的单个脚本（如 py dump_text.py s05）
 #   —— A 段：做 PPT + Codex 出设计图 ——
 #   plan-seed       美化分支：从原 PPT 取文字 → design/plan.draft.json
@@ -83,6 +85,11 @@ PY
     if [ "$2" = "--chain" ]; then $PY "$SKILL/scripts/pptx_timing.py" anim/动画底稿.pptx output/动画版-连播.pptx --chain
     else $PY "$SKILL/scripts/pptx_timing.py" anim/动画底稿.pptx output/动画版-点击.pptx; fi ;;
   py) $PY "$SKILL/scripts/$2" "${@:3}" ;;
+  fonts) $PY "$SKILL/scripts/fonts_check.py" "${@:2}" ;;
+  embed-fonts)   # 先在文件里打开「保存时嵌入字体」开关，再让 PowerPoint 另存（只靠 SaveAs 的参数不会嵌入）
+    f="$PROJ/$2"; t="${f%.pptx}-_embed.pptx"
+    $PY -c "import sys;from pptx import Presentation;p=Presentation(sys.argv[1]);e=p.part._element;e.set('embedTrueTypeFonts','1');e.set('saveSubsetFonts','1');p.save(sys.argv[2])" "$f" "$t"
+    pps embed_fonts.ps1 "$t" "${f%.pptx}-嵌入字体.pptx"; rm -f "$t" ;;
   export-slides) pps export_clean.ps1 "$PROJ/$(cfg "['source_pptx']")" "$PROJ" ;;
   plan-seed) $PY "$SKILL/scripts/plan_from_pptx.py" "${@:2}" ;;
   ocr) $PY "$SKILL/scripts/ocr_page.py" "${@:2}" ;;
@@ -92,5 +99,5 @@ PY
   design) $PY "$SKILL/scripts/run_design.py" "${@:2}" && $PY "$SKILL/scripts/design_sheet.py" ;;
   sheet) $PY "$SKILL/scripts/design_sheet.py" ;;
   verify-text) $PY "$SKILL/scripts/verify_text.py" "${@:2}" ;;
-  *) sed -n '2,24p' "$0" ;;
+  *) sed -n '2,26p' "$0" ;;
 esac

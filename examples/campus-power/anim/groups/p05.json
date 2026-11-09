@@ -1,0 +1,63 @@
+{
+ "base_note": "底座：背景（校园鸟瞰、电流线）、标题",
+ "blocks": [
+  {
+   "name": "扩展到全校",
+   "regions": [],
+   "include": [
+    3,
+    4,
+    5
+   ],
+   "exclude": [],
+   "cue": "下一步，我们要把平台扩展到全校十二栋楼。",
+   "effect": "pop",
+   "note": ""
+  },
+  {
+   "name": "接入空调与照明",
+   "regions": [],
+   "include": [
+    6
+   ],
+   "exclude": [],
+   "cue": "接入空调和照明控制，从看得见走到管得住。",
+   "effect": "zoom",
+   "note": ""
+  },
+  {
+   "name": "结论条",
+   "regions": [],
+   "include": [
+    1,
+    8
+   ],
+   "exclude": [],
+   "cue": "接入空调和照明控制，从看得见走到管得住。",
+   "effect": "wipe",
+   "note": ""
+  },
+  {
+   "name": "开放数据",
+   "regions": [],
+   "include": [
+    7
+   ],
+   "exclude": [],
+   "cue": "再把数据开放给课程实验。",
+   "effect": "zoom",
+   "note": ""
+  },
+  {
+   "name": "致谢",
+   "regions": [],
+   "include": [
+    9
+   ],
+   "exclude": [],
+   "cue": "谢谢各位老师。",
+   "effect": "fade",
+   "note": ""
+  }
+ ]
+}

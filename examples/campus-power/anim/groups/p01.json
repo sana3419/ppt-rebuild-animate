@@ -1,0 +1,28 @@
+{
+ "base_note": "底座：背景（含楼宇场景、黄色电流线）",
+ "blocks": [
+  {
+   "name": "标题",
+   "regions": [],
+   "include": [
+    1
+   ],
+   "exclude": [],
+   "cue": "各位老师好，我们的项目是校园用电实时监测平台。",
+   "effect": "wipe",
+   "note": ""
+  },
+  {
+   "name": "副标题与答辩人",
+   "regions": [],
+   "include": [
+    2,
+    3
+   ],
+   "exclude": [],
+   "cue": "一句话概括：让每一度电都看得见。",
+   "effect": "fade",
+   "note": ""
+  }
+ ]
+}

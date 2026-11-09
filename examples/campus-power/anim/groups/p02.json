@@ -1,0 +1,73 @@
+{
+ "base_note": "底座：背景（场景、黄色电流线）、标题",
+ "blocks": [
+  {
+   "name": "政策要求",
+   "regions": [],
+   "include": [
+    6,
+    10,
+    11
+   ],
+   "exclude": [],
+   "cue": "第一，节能降耗已经纳入学校考核。",
+   "effect": "wipe",
+   "note": ""
+  },
+  {
+   "name": "现场痛点",
+   "regions": [],
+   "include": [
+    4,
+    7,
+    12,
+    13,
+    14
+   ],
+   "exclude": [],
+   "cue": "第二，楼宇多、表计分散，异常用电靠人工抄表很难及时发现。",
+   "effect": "wipe",
+   "note": ""
+  },
+  {
+   "name": "团队基础",
+   "regions": [],
+   "include": [
+    5,
+    8,
+    15,
+    16,
+    17
+   ],
+   "exclude": [],
+   "cue": "第三，我们团队有两年物联网经验，手里已经有三栋楼的试点数据。",
+   "effect": "wipe",
+   "note": ""
+  },
+  {
+   "name": "目标",
+   "regions": [],
+   "include": [
+    1,
+    18
+   ],
+   "exclude": [],
+   "cue": "三条线汇在一起，就是这个平台。",
+   "effect": "pop",
+   "note": ""
+  },
+  {
+   "name": "结论条",
+   "regions": [],
+   "include": [
+    2,
+    3,
+    19
+   ],
+   "exclude": [],
+   "cue": "三条线汇在一起，就是这个平台。",
+   "effect": "wipe",
+   "note": ""
+  }
+ ]
+}

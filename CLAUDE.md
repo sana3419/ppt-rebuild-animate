@@ -1,6 +1,6 @@
 # 本目录 = 中文 PPT 设计、提取、动画与配音视频的创作环境
 
-进入本目录后按 `SKILL.md` 执行（它就是 skill 本体）。
+进入本目录后按 `SKILL.md` 执行（它就是 skill 本体；`AGENTS.md` 是给其它 Agent 的同一份入口）。
 
 - 新任务：在 `projects/<英文名>/` 新建项目目录（见 SKILL.md「0 新建项目」），中间文件和成品都放在项目目录里。
 - 命令入口：在项目目录下运行 `scripts/run.sh <命令>`；本机的 Python、Codex、PowerShell 路径在 skill 根目录的 `env.local.sh`。
