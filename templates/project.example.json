@@ -7,5 +7,6 @@
   "page_number_override": {},
   "chapters": [["s01"], ["s02"], ["s03"]],
   "transitions": {"same_chapter": ["Whip", 0.45], "new_chapter": ["CrossZoom", 0.6]},
+  "lead": 0.2,
   "asr_model": "small"
 }

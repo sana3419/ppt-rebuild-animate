@@ -57,6 +57,9 @@ def build(out, slides, order=None, hook=None):
     k = prs.slide_width / 1600          # EMU / 预览像素
     E = lambda v: Emu(int(round(v * k)))
     keep = {int(s[1:]) - 1 for s in slides}
+    # 原稿没有的页号（如新加的结尾页 s16）：在末尾补空白页，内容全由布局文件画
+    blank = min(prs.slide_layouts, key=lambda l: len(l.placeholders))
+    while len(prs.slides) <= max(keep): prs.slides.add_slide(blank)
     # 删掉不需要的页
     ids = prs.slides._sldIdLst
     for i, sid in reversed(list(enumerate(list(ids)))):

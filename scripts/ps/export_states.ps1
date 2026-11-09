@@ -17,5 +17,11 @@ foreach ($g in ($rows | Group-Object pos)) {
     $s.Export(("{0}\p{1:D2}_{2:D2}.png" -f $outdir, $k, $j), "PNG", 1920, 1080)
   }
 }
+# 没有动画块的页（如结尾致谢页）也要一张整页底图，否则合成视频时缺画面
+$done = @($rows | ForEach-Object { [int]$_.pos })
+foreach ($r in (Import-Csv $csv | Where-Object { $_.kind -eq "S" })) {
+  $k = [int]$r.pos
+  if ($done -notcontains $k) { $p.Slides.Item($k).Export(("{0}\p{1:D2}_00.png" -f $outdir, $k), "PNG", 1920, 1080) }
+}
 $p.Close()
 "exported"

@@ -79,13 +79,15 @@ $SKILL/scripts/run.sh <命令>          # 不带命令列出全部
 ## D 段：视频 + 配音
 | 步骤 | 命令 | 产物 |
 |---|---|---|
-| D1 配音 | 已有录音：`run.sh asr`；录音里改一句：`run.sh voice-patch`；没有录音：`run.sh voice-clone`（见 `reference/voice.md`） | `anim/lines_timed.json` |
+| D1 配音 | 已有录音：`run.sh asr`；录音里改一句：`run.sh voice-patch`；改稿（删字、换句、插段、页间停顿）：`run.sh voice-edit`；没有录音：`run.sh voice-clone`（见 `reference/voice.md`）。克隆前先确认配音环境用的是显卡还是 CPU | `anim/lines_timed.json` |
 | D2 分组 | 复用 C2 的分组；`run.sh confirm` 会显示每块开讲时间 | `anim/分组确认.html` |
 | ★ 确认点 D1 | 用户确认时间对得上 | — |
 | D3 出片 | `run.sh anim`（分组底稿→时间表→逐块画面→定时动画版PPT→逐帧合成→音频→字幕→自检） | `output/动画版.mp4`、`动画版-字幕.mp4`、`动画版.pptx`、`字幕.srt` |
 | 微调 | 改效果/过渡参数后：`run.sh compose-only` | — |
 
-自检标准：每块在开讲 ±0.5 s 内完整出现（`verify2.py`）；再抽帧看过渡与字幕。
+画面时机：块比触发句提前 `project.json` 的 `lead` 秒（默认 0.2；老师嫌「声音先出、画面后出」就调到 0.5～0.8）；翻到新页、讲稿开讲时第一块必须已在，不出现「空白页配声音」。
+新增页（如结尾致谢页）：`order` 里写原稿没有的页号（如 `s16`），配上 `layout/s16.py`，会自动补空白页再按布局画；没有动画块的页随翻页整页出现。
+自检标准：每块在开讲 ±0.5 s 内完整出现（`verify2.py`）；再抽帧看过渡、字幕，以及有没有长时间只有字幕没有画面。
 
 ## 规则（务必遵守）
 1. 确认点必须停下等用户；其余自动推进，每阶段一两句话汇报。

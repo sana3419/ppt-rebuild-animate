@@ -21,7 +21,8 @@
 #   —— D 段：视频 + 配音 ——
 #   asr             语音识别 + 讲稿逐句对齐 → anim/lines_timed.json
 #   voice-clone --ref 参考.wav --ref-text "…" [--only 1-5]   整份克隆配音 → input/配音.wav + anim/lines_timed.json
-#   voice-patch --old "原句片段" --new "新句"                 录音里局部改句（先 asr）→ input/<原名>-改句.wav
+#   voice-patch --old "原句片段" --new "新句"                 录音里局部改句，等长替换（先 asr）→ input/<原名>-改句.wav
+#   voice-edit 改稿.json      删字、换句、插句、页间加停顿，允许改总时长（先 asr，改完再 asr）→ input/<原名>-改稿.wav
 #   anim            D 段全流程：分组底稿 → 时间表 → 逐块画面 → 定时动画版PPT → 合成 → 音频 → 字幕 → 自检
 #   compose-only    只重新合成视频＋音频＋字幕＋自检（改了效果/过渡参数时用）
 set -e
@@ -96,8 +97,9 @@ PY
   plate) $PY "$SKILL/scripts/run_plate.py" "${@:2}" ;;
   voice-clone) mkdir -p anim input; $VOICE_PY "$SKILL/scripts/voice/clone.py" "${@:2}" ;;
   voice-patch) mkdir -p anim input; $VOICE_PY "$SKILL/scripts/voice/patch.py" "${@:2}" ;;
+  voice-edit) mkdir -p anim input; $VOICE_PY "$SKILL/scripts/voice/edit.py" "${@:2}" ;;
   design) $PY "$SKILL/scripts/run_design.py" "${@:2}" && $PY "$SKILL/scripts/design_sheet.py" ;;
   sheet) $PY "$SKILL/scripts/design_sheet.py" ;;
   verify-text) $PY "$SKILL/scripts/verify_text.py" "${@:2}" ;;
-  *) sed -n '2,26p' "$0" ;;
+  *) sed -n '2,27p' "$0" ;;
 esac

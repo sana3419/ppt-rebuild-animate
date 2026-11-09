@@ -1,4 +1,5 @@
-# 配音环境（D 段克隆配音 / 局部改句）；有 NVIDIA 显卡时按 PyTorch 官网装 CUDA 版 torch 会快很多
+# 配音环境（D 段克隆配音 / 改句 / 改稿）。CPU 直接装；NVIDIA 显卡先按 PyTorch 官网装对应 CUDA 版 torch、torchaudio 再装本文件，
+# 或用 uv：uv pip install -r requirements-voice.txt --torch-backend auto
 f5-tts>=1.1
 soundfile
 numpy
