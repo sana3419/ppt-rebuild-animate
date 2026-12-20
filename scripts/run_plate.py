@@ -1,4 +1,4 @@
-"""B 段：以已认可的设计稿为参考，让 Codex 出「纯背景层」和「色键对象板」（只生成，审查交给 Claude 子 Agent）。
+"""B 段：以已认可的设计稿为参考，让 Codex 出「纯背景层」和「色键对象板」（只生成，审查交给 Agent）。
 用法（项目目录下）：
   run_plate.py base p03[,p05] [-n 并发] [--force]       → design/pages/pNN/base.png    去掉文字、卡片、图标、照片后的背景
   run_plate.py plate p03 [--force]                      → design/pages/pNN/plate.png   只留 design/pages/pNN/plate.txt 列出的对象，其余纯键色
@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import P, SKILL
 import run_design as R
+import imgbackend as B
 
 BASE = """附图是一页已定稿的 PPT 设计稿（1920×1080）。请用你的内置图像编辑能力，以它为底稿生成这一页的【纯背景层】：
 - 去掉：所有文字和数字（含页眉、页码、页脚）；所有卡片、面板、表格、色带、按钮、胶囊标签；所有图标、连线、箭头、节点、分隔线；所有照片和截图及其边框、遮罩。
@@ -60,8 +61,12 @@ def job(kind, pid, force, dry):
     open(os.path.join(wd, "prompt.txt"), "w").write(text)
     if dry: return pid, "已写提示词"
     res = os.path.join(wd, "result.png")
-    if os.path.exists(res): os.remove(res)
-    R.codex(wd, [ref], text)
+    if B.AGENT:
+        if not B.fresh(wd):
+            B.prepare(wd, [ref], text); return pid, B.PENDING
+    else:
+        if os.path.exists(res): os.remove(res)
+        R.codex(wd, [ref], text)
     err = R.check(res) if os.path.exists(res) else ("额度上限" if R.STOP.is_set() else "没有产出 result.png")
     if err: return pid, f"失败：{err}"
     n = len(glob.glob(os.path.join(wd, "v*.png"))) + 1

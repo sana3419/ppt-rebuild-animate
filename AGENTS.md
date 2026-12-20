@@ -1,6 +1,6 @@
 # 给编程 Agent 的说明
 
-本仓库是一个 PPT 制作 skill，适用于任何能读文件、能执行 shell 命令的编程 Agent（Claude Code、Codex CLI、Cursor、Gemini CLI 等）。
+本仓库是一个 PPT 制作 skill，适用于任何能读文件、能执行 shell 命令的编程 Agent（GitHub Copilot / Fusion、Claude Code、Codex CLI、Cursor、Gemini CLI 等）。
 
 - 完整流程、命令、确认点和规则都在 `SKILL.md`，开始任何任务前先读它。
 - 每次任务在 `projects/<英文名>/` 建项目目录，命令在项目目录下经 `scripts/run.sh` 运行；本机路径在 `env.local.sh`（见 README）。

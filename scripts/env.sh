@@ -3,6 +3,7 @@ SKILL="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [ -f "$SKILL/env.local.sh" ] && source "$SKILL/env.local.sh"
 export PY="${PY:-python3}"                       # 主环境：python-pptx、pillow、numpy、opencv、rapidocr、faster-whisper、opencc
 export VOICE_PY="${VOICE_PY:-python3}"           # 配音环境：f5-tts（只有 D 段克隆配音用）
+export IMG_BACKEND="${IMG_BACKEND:-codex}"       # 出图后端：codex（Codex CLI）或 agent（当前 Agent 用自带生图工具，脚本只写 prompt.txt/refs.txt）
 export CODEX="${CODEX:-codex}"                   # Codex CLI（A 段设计稿、B 段底图与对象板）
 export PS="${PS:-/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe}"   # WSL 里调 Windows PowerPoint
 export FONT_DIR="${FONT_DIR:-/mnt/c/Windows/Fonts}"                                  # 微软雅黑等字体（分组图、字幕）

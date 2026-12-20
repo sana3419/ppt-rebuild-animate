@@ -1,4 +1,4 @@
-"""A3：并行调 Codex 生成整页设计稿（只生成，不审查；审查交给 Claude 子 Agent）。
+"""A3：并行调 Codex 生成整页设计稿（只生成，不审查；审查交给 Agent）。
 用法（项目目录下）：
   run_design.py samples [风格1,风格2] [-n 并发]   每个候选风格出 deck.sample_pages 的样张 → design/samples/<风格>/pNN/
   run_design.py pages [p03,p05] [-n 并发]         正式页 → design/pages/pNN/；已认可的页永不重出
@@ -10,6 +10,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import P
 import design_lib as D
+import imgbackend as B
 
 CODEX = os.environ.get("CODEX", "codex")   # 由 env.sh 设置
 LIMIT_WORDS = ("usage limit", "rate limit", "quota", "额度")
@@ -49,8 +50,12 @@ def job(pid, sample_style, note, dry):
     if dry: return pid, "已写 prompt.txt"
     if STOP.is_set(): return pid, "未生成（额度上限，已停止派发）"
     t = time.time(); res = os.path.join(wd, "result.png")
-    if os.path.exists(res): os.remove(res)
-    codex(wd, [r for r, _ in refs], text)
+    if B.AGENT:
+        if not B.fresh(wd):
+            B.prepare(wd, [r for r, _ in refs], text); return pid, B.PENDING
+    else:
+        if os.path.exists(res): os.remove(res)
+        codex(wd, [r for r, _ in refs], text)
     err = check(res) if os.path.exists(res) else ("额度上限" if STOP.is_set() else "没有产出 result.png")
     if err: return pid, f"失败：{err}"
     n = len(glob.glob(os.path.join(wd, "v*.png"))) + 1

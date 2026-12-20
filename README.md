@@ -1,6 +1,6 @@
 # ppt-rebuild-animate
 
-一个中文 PPT 制作 skill，给能读文件、能跑命令的编程 Agent 用（Claude Code、Codex CLI、Cursor、Gemini CLI 等）：把一份普通 PPT 美化成统一风格，拆成**可编辑**的 PPT，再按讲稿做成「讲到哪块、哪块弹出」的动画版和配音视频。
+一个中文 PPT 制作 skill，给能读文件、能跑命令的编程 Agent 用（GitHub Copilot / Fusion、Claude Code、Codex CLI、Cursor、Gemini CLI 等）：把一份普通 PPT 美化成统一风格，拆成**可编辑**的 PPT，再按讲稿做成「讲到哪块、哪块弹出」的动画版和配音视频。
 
 ![按讲稿逐块弹出](docs/demo/animation.gif)
 
@@ -43,7 +43,7 @@
 |---|---|---|
 | Windows + WSL | 渲染页面、导出逐块画面要用 Windows 上的 PowerPoint（经 PowerShell 调用） | A、B、D 段；只做 C 段可不用 |
 | ffmpeg（带 libass、rubberband） | 合成视频、字幕、音频处理 | D 段 |
-| Codex CLI | 生成设计稿、去字背景、图标切片 | A、B 段 |
+| Codex CLI，或 `IMG_BACKEND=agent`（Agent 自带生图工具，如 Copilot 的 `image_generation`） | 生成设计稿、去字背景、图标切片 | A、B 段 |
 | Python 3.11+ | 全部脚本 | 是 |
 
 ### 2. 主环境
@@ -97,7 +97,7 @@ CODEX=/path/to/codex
 mkdir -p projects/my-deck/input && cp templates/project.example.json projects/my-deck/project.json
 ```
 
-把原 PPT（讲稿写在备注里，或单独放 `input/讲稿.txt`）放进 `projects/my-deck/input/`，在本目录打开 Agent，说要做什么，例如「把 input 里的 PPT 美化成可编辑版，再按备注做动画」。Agent 读 `SKILL.md`（Codex 等读 `AGENTS.md`，Claude Code 读 `CLAUDE.md`，都指向它）按步骤推进，在确认点停下来给你看。逐页审查 / 排版 / 分组这几步，支持子 Agent 的并行派发，不支持的按同一份模板逐页做。
+把原 PPT（讲稿写在备注里，或单独放 `input/讲稿.txt`）放进 `projects/my-deck/input/`，在本目录打开 Agent，说要做什么，例如「把 input 里的 PPT 美化成可编辑版，再按备注做动画」。Agent 读 `SKILL.md`（Copilot、Codex 等读 `AGENTS.md`，Claude Code 读 `CLAUDE.md`，都指向它）按步骤推进，在确认点停下来给你看。逐页审查 / 排版 / 分组这几步，支持子 Agent 的并行派发，不支持的按同一份模板逐页做。
 
 命令都在项目目录下经 `scripts/run.sh` 运行，不带参数列出全部。常用的：
 
