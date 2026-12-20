@@ -62,7 +62,7 @@ def job(kind, pid, force, dry):
     if dry: return pid, "已写提示词"
     res = os.path.join(wd, "result.png")
     if B.AGENT:
-        if not B.fresh(wd):
+        if not B.fresh(wd, [ref], text):
             B.prepare(wd, [ref], text); return pid, B.PENDING
     else:
         if os.path.exists(res): os.remove(res)
@@ -71,6 +71,7 @@ def job(kind, pid, force, dry):
     if err: return pid, f"失败：{err}"
     n = len(glob.glob(os.path.join(wd, "v*.png"))) + 1
     shutil.copy(res, os.path.join(wd, f"v{n}.png"))
+    if B.AGENT: B.complete(wd)
     if kind == "real":
         old = os.path.join(d, "base-v1.png")
         if not os.path.exists(old): shutil.copy(out, old)
