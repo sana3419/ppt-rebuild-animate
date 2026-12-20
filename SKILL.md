@@ -5,13 +5,13 @@ description: （适用于任何能读文件、跑命令的编程 Agent）做 / �
 
 # PPT 设计 · 重排 · 讲稿驱动动画视频
 
-在本目录里用 Claude Code 创作即可（也可以把整个目录放进 `~/.claude/skills/` 当 skill 用）。所有命令在**项目目录**（`projects/<名字>/`）下运行：
+在本目录里用 GitHub Copilot（含 Fusion 模式）等编程 Agent 创作即可（Claude Code 也行，入口文件见 `AGENTS.md`）。所有命令在**项目目录**（`projects/<名字>/`）下运行：
 
 ```bash
 SKILL=<本 skill 根目录的绝对路径>
 $SKILL/scripts/run.sh <命令>          # 不带命令列出全部
 ```
-环境：本机的 Python、配音环境、Codex、PowerShell 路径写在 `$SKILL/env.local.sh`（见 README）；外部依赖 ffmpeg、Windows PowerPoint（WSL 调用）、Codex CLI。单个脚本用 `run.sh py 脚本名 参数` 运行。派子 Agent 时把 `SKILL` 的绝对路径写进指令；不支持子 Agent 的就按 `reference/agents/` 的同一份模板逐页自己做。
+环境：本机的 Python、配音环境、Codex、PowerShell 路径写在 `$SKILL/env.local.sh`（见 README）；外部依赖 ffmpeg、Windows PowerPoint（WSL 调用）、出图后端二选一：Codex CLI（默认），或 `IMG_BACKEND=agent` 由当前 Agent 用自带生图工具（如 Copilot 的 `image_generation`）出图。单个脚本用 `run.sh py 脚本名 参数` 运行。派子 Agent 时把 `SKILL` 的绝对路径写进指令；不支持子 Agent 的就按 `reference/agents/` 的同一份模板逐页自己做。
 字体：`run.sh fonts` 检查缺字体，交付前 `run.sh embed-fonts output/xxx.pptx` 另存嵌入字体的副本（见 `reference/fonts.md`）。
 
 四段可单独运行：只要好看的 PPT → A+B；已有乱的 AI 版 PPT 要拆 → B；要现场放映的动画版 → C；要跟录音的视频 → C 的分组 + D。
@@ -34,7 +34,8 @@ $SKILL/scripts/run.sh <命令>          # 不带命令列出全部
 | A4 审查 + 核对 | 每页派 Agent（`reference/agents/design_review.md`）转写文字并审查 → `design/review/pNN.json`；`run.sh verify-text` 比对规划单；不合格的把 `redo_note` 写进 `design/redo.json` 再 `run.sh design pages` | `design/文字核对.md` |
 | ★ 确认点 A3 | 用户看 `设计稿总览.html` 认可；认可的页写进 `design/approved.json`（永不重出） | — |
 
-额度：一页一次 Codex（失败或退回再加一次）；先 `--dry` 看提示词再真跑；日志出现额度上限脚本自动停，重跑同一命令续上。
+额度：一页一次出图（失败或退回再加一次）；先 `--dry` 看提示词再真跑；日志出现额度上限脚本自动停，重跑同一命令续上。
+**Agent 出图模式**（`IMG_BACKEND=agent`，写进 `env.local.sh`）：`design` / `plate` 只写 `prompt.txt` 和 `refs.txt`（参考图路径）并报「待 Agent 出图」；Agent 按提示词、参考图用生图工具出图，存成同目录 `result.png`，再重跑同一命令，脚本检查尺寸、归档 `vN.png`、切片。B5 的 `run_codex.py` 暂只支持 Codex。
 
 ## B 段：提取成可编辑 PPT
 
@@ -93,7 +94,7 @@ $SKILL/scripts/run.sh <命令>          # 不带命令列出全部
 1. 确认点必须停下等用户；其余自动推进，每阶段一两句话汇报。
 2. 内页不许「白而平」：每个内容页必须有视觉重量载体（design_rules §3）。
 3. 文字永远从源头取（规划单 / 文本框 / OCR+人工校对）；设计稿上的字只用来核对，截图录入的字必须列给用户核对。
-4. Codex 只生成不审查；审查一律由 Claude 子 Agent 做；已认可 / 审查通过的永不重生成。
+4. 出图只生成不审查；审查一律由 Agent（子 Agent 或你自己按模板）做，Fusion 下可让另一个模型审；已认可 / 审查通过的永不重生成。
 5. 底板与上面的字必须同一块同时出现；翻页后只露背景、标题条、页码。
 6. 页序以讲稿与印刷页码为准，不信文件顺序。
 7. 调 PowerPoint 只经 `env.sh` 的 `pps`（加锁串行）；不强杀 PowerPoint、不关闭用户的文件；`pkill -f` 会杀到自己。

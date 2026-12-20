@@ -6,7 +6,7 @@
   design/samples/<风格>/pNN/       风格样张
   design/approved.json             已认可的页（永不重出）
   design/redo.json                 {"pNN": "审查意见"}，下次生成时强制重出并附上意见
-  design/review/pNN.json           审查 Agent 结果：{"transcript": [...], "issues": [...], "verdict": "PASS|FAIL"}"""
+  design/review/pNN.json           审查 Agent 结果：{"transcript": [...], "scores": {...}, "issues": [...], "verdict": "PASS|FAIL"}"""
 import os, re, json
 from common import W, P
 
